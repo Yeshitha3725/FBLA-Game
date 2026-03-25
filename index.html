@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buddy Care Ultra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-frame">
+        <div id="global-alert" class="alert-bubble">
+            <div id="alert-text">Alert Message!</div>
+            <button class="main-btn" onclick="closeAlert()" style="width:auto; padding:10px 20px;">Great! ✨</button>
+        </div>
+
+        <div id="toast">Earned $5!</div>
+
+        <div id="screen-welcome" class="screen active">
+            <h1 style="color:#0277BD; font-size: 42px; text-align: center; margin-top: 40px; margin-bottom: 0;">Buddy Care<br>Ultra ✨</h1>
+            <p style="text-align: center; font-size: 18px; color: #555;">Adopt, play, and care for your new best friend!</p>
+            <div style="font-size: 90px; margin: 30px 0; ">🐶🏡🐱</div>
+            <button class="main-btn" style="background:#4CAF50; font-size: 22px; padding: 20px; margin-top: 40px; box-shadow: 0 6px 0 #2E7D32;" onclick="showScreen('screen-setup')">Play Now! ▶</button>
+        </div>
+
+        <div id="screen-setup" class="screen">
+            <h2 style="color:#0277BD; margin-top: 10px;">Setup Game</h2>
+            <hr style="width: 80%; border: 1px dashed #B3E5FC; margin: 10px 0 20px 0;">
+            <h3 style="color:#0277BD; margin:0;">1. Customize Room</h3>
+            <div class="color-picker-grid">
+                <div class="color-dot" style="background: #F8BBD0;" onclick="setTheme('#F8BBD0', '#F06292', '#C2185B')"></div>
+                <div class="color-dot" style="background: #ed9e3e;" onclick="setTheme('#ed9e3e', '#cf770c', '#ba6b0b')"></div>
+                <div class="color-dot" style="background: #FFF9C4;" onclick="setTheme('#FFF9C4', '#FBC02D', '#F9A825')"></div>
+                <div class="color-dot" style="background: #C8E6C9;" onclick="setTheme('#C8E6C9', '#66BB6A', '#388E3C')"></div>
+                <div class="color-dot" style="background: #f0faff;" onclick="setTheme('#f0faff', '#4FC3F7', '#0288D1')"></div>
+                <div class="color-dot" style="background: #cbc8e6;" onclick="setTheme('#cbc8e6', '#5d4fe0', '#382abd')"></div>
+            </div>
+            <button class="main-btn" style="background:#0288D1; margin-top: 20px;" onclick="goToAdoption()">Next: Choose Pet ▶</button>
+            <button class="main-btn" style="background:#FFB300; margin-top: 10px; font-size: 16px; box-shadow: 0 4px 0 #E65100;" onclick="showOverlay('rules-overlay')">📜 Game Rules</button>
+        </div>
+
+        <div id="screen-adopt" class="screen">
+            <h1 style="color:#0277BD;">Pick a Friend!</h1>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 95%; margin-bottom: 20px;">
+                <button class="main-btn adoption-btn" style="height: 120px; font-size: 24px;" onclick="selectPet('dog.png', 'Dog')">🐶 Dog</button>
+                <button class="main-btn adoption-btn" style="height: 120px; font-size: 24px;" onclick="selectPet('cat.png', 'Cat')">🐱 Cat</button>
+            </div>
+            <button class="main-btn" style="background:#9E9E9E; margin-top: auto;" onclick="showScreen('screen-setup')">⬅ Back</button>
+        </div>
+
+        <div id="screen-name" class="screen">
+            <h1 style="color:#0277BD;">Say Hello! 👋</h1>
+            <div style="background: #f0faff; border: 4px solid var(--border-color); border-radius: 25px; padding: 25px; width: 90%; display: flex; flex-direction: column; align-items: center; margin: 20px 0;">
+                <img id="preview-pet-img" src="" alt="Your Pet" style="height: 130px; margin-bottom: 20px;">
+                <input type="text" id="name-input" placeholder="Enter Name..." maxlength="12">
+            </div>
+            <button class="main-btn" style="background:#4CAF50;" onclick="startGame()">Start Game! ❤️</button>
+        </div>
+
+        <div id="screen-game" class="screen">
+            <h2 id="display-name" style="color:#0277BD; margin:0;">Buddy</h2>
+            <div id="pet-display-box">
+                <img id="room-bg" src="petBackground.jpg">
+                <div id="pet-container"><img id="main-pet-img" src=""></div>
+            </div>
+
+            <div id="button-row">
+                <button class="square-btn" style="background:#E1BEE7; border-color:#BA68C8;" onclick="showOverlay('badge-overlay')">BADGES🏆</button>
+                <button class="square-btn" style="background:#FFD54F; border-color:#FBC02D;" onclick="showOverlay('job-menu')">MONEY💰</button>
+                <button id="vet-btn-main" class="square-btn" style="background:#FFCDD2; border-color:#E53935;" onclick="openVet()">VET🏥</button>
+                <button class="square-btn" style="background:#B3E5FC; border-color:#4FC3F7;" onclick="showOverlay('info-overlay')">INFO📖</button>
+            </div>
+
+            <div class="stat-container">
+                <div class="stat-header"><span>Health ❤️</span><span id="health-text">100%</span></div>
+                <div class="stat-bar"><div id="health-fill" class="fill" style="background:#FF5252;"></div></div>
+            </div>
+            <div class="stat-container">
+                <div class="stat-header"><span>Hunger 🍔</span><span id="hunger-text">100%</span></div>
+                <div class="stat-bar"><div id="hunger-fill" class="fill" style="background:#FF9800;"></div></div>
+            </div>
+            <div class="stat-container">
+                <div class="stat-header"><span>Energy ⚡</span><span id="energy-text">100%</span></div>
+                <div class="stat-bar"><div id="energy-fill" class="fill" style="background:#2979FF;"></div></div>
+            </div>
+            <div class="stat-container">
+                <div class="stat-header"><span>Happy 😊</span><span id="happy-text">100%</span></div>
+                <div class="stat-bar"><div id="happy-fill" class="fill" style="background:#FFD700;"></div></div>
+            </div>
+
+            <div style="font-size:26px; font-weight:bold; margin:10px;">💰 $<span id="balance">50.00</span></div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; width:100%;">
+                <button class="main-btn" style="background:#4CAF50" onclick="autoTravel('kitchen.jpg', 'feed', 'feed-menu')">🍎 Feed</button>
+                <button class="main-btn" style="background:#2196F3" onclick="autoTravel('petBackground.jpg', 'play', 'play-menu')">🧸 Play</button>
+                <button class="main-btn" style="background:#FF9800" onclick="autoTravel('bedroom.jpg', 'rest', 'rest-menu')">😴 Rest</button>
+                <button class="main-btn" style="background:#00BCD4" onclick="autoTravel('bathroom..jpg', 'clean', 'clean-menu')">🧼 Clean</button>
+            </div>
+
+            <div id="feed-menu" class="grid-menu"></div>
+            <div id="play-menu" class="grid-menu"></div>
+            <div id="rest-menu" class="grid-menu"></div>
+            <div id="clean-menu" class="grid-menu"></div>
+        </div>
+
+        <div id="rules-overlay" class="overlay">
+            <div style="background: white; padding: 25px; border-radius: 30px; border: 6px solid #FFB300; width: 90%;">
+                <h2 style="color:#E65100;">How to Play 🐾</h2>
+                <ul style="text-align: left; font-size: 17px; line-height: 1.6;">
+                    <li>❤️ Keep your pet happy and healthy!</li>
+                    <li>💰 Earn coins in the Money Booth.</li>
+                    <li>🏥 Visit the Vet if you see a red flash!</li>
+                </ul>
+                <button class="main-btn" onclick="closeOverlay('rules-overlay')">Got it! 👍</button>
+            </div>
+        </div>
+
+        <div id="vet-overlay" class="overlay">
+            <h2 style="color:#E53935;">Vet Clinic 🏥</h2>
+            <div id="vet-layout">
+                <div id="vet-tasks">
+                    <div onclick="tapHeart()" class="vet-tool">❤️</div>
+                    <div id="vet-heart-text" style="font-size:14px; font-weight: bold; margin-bottom: 15px;">Tap 5x (0/5)</div>
+                    <div onmousedown="startShot()" onmouseup="stopShot()" ontouchstart="startShot()" ontouchend="stopShot()" class="vet-tool">💉</div>
+                    <div id="shot-progress-bg">
+                        <div id="shot-progress-fill"></div>
+                    </div>
+                    <div style="font-size: 12px; margin-top: 5px;">Hold to Heal</div>
+                </div>
+                <div id="vet-pet-view" style="font-size: 80px;">🐶</div>
+            </div>
+            <button class="main-btn" style="background:#ccc; color: black; margin-top: 20px;" onclick="closeOverlay('vet-overlay')">Cancel</button>
+        </div>
+
+        <div id="job-menu" class="overlay">
+            <h2>Money Booth</h2>
+            <button class="main-btn" style="background:#4CAF50;" onclick="startMathJob()">Math Lab ($25)</button>
+            <button class="main-btn" style="background:#9C27B0;" onclick="startMemoryJob()">Memory Game ($40)</button>
+            <button class="main-btn" onclick="closeOverlay('job-menu')">Close</button>
+        </div>
+
+        <div id="math-overlay" class="overlay">
+            <h1 id="math-progress">0/5 ⭐</h1>
+            <div id="math-display" style="font-size: 50px; margin: 20px 0;"></div>
+            <div id="math-options" class="math-options-grid"></div>
+        </div>
+
+        <div id="memory-overlay" class="overlay">
+            <h1 id="memory-progress">Matches: 0/6 🧩</h1>
+            <div id="memory-grid" class="memory-grid"></div>
+            <button class="main-btn" onclick="closeOverlay('memory-overlay')">Quit</button>
+        </div>
+
+        <div id="badge-overlay" class="overlay">
+            <h2>Trophy Room 🏆</h2>
+            <div class="badge-grid" id="badge-list"></div>
+            <div id="badge-info-box">
+                <p style="color: #999;">Click a badge to see details!</p>
+            </div>
+            <button class="main-btn" onclick="closeOverlay('badge-overlay')">Close</button>
+        </div>
+
+        <div id="info-overlay" class="overlay">
+            <h2 style="color:#0277BD;">Handbook & Log</h2>
+            <div id="handbook-content" style="background:white; padding:10px; border-radius:10px; width:95%;"></div>
+            <div class="kid-log-frame"><div id="money-log"></div></div>
+            <button class="main-btn" onclick="closeOverlay('info-overlay')">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
